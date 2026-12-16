@@ -1,0 +1,51 @@
+# ─── 运行时数据（绝不入库）────────────────────────────────────
+# 这里面会有用户的 API 密钥、会话记录、审计台账。入了库就是事故。
+.env
+.env.local
+.env.*.local
+*.env
+data/
+store/
+ledger.jsonl
+memory.jsonl
+settlement.jsonl
+intake.jsonl
+mind_ledger.jsonl
+chain.jsonl
+entries.jsonl
+rate_waits.jsonl
+authority_state.jsonl
+growth_history.jsonl
+expectations.jsonl
+*.archive-*
+sentinel.log
+sentinel.pid
+startup-error.log
+
+# ─── 构建产物 ─────────────────────────────────────────────────
+build/
+dist/
+release/
+*.spec
+*.manifest
+
+# ─── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ─── 编辑器 / 系统 ────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+Desktop.ini
+Thumbs.db
+
+# ─── 本地临时 ─────────────────────────────────────────────────
+_tmp/
+*.tmp
+~$*

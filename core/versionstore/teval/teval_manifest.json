@@ -1,0 +1,111 @@
+{
+ "created_at": "2026-12-14T09:41:09",
+ "teval_root": "C:\\Users\\Administrator\\.workbuddy\\versionstore\\teval",
+ "families": [
+  {
+   "family_id": "F1_长篇续写",
+   "target_class": "Target Artifact（正文产出）",
+   "domain": "AI Systems / 网文创作",
+   "base": {
+    "id": "S1_YHX_100_130",
+    "source": "医汉行 ch100-130",
+    "note": "卷三区间，伏笔密度中等"
+   },
+   "near": {
+    "id": "S2_YHX_200_230",
+    "source": "医汉行 ch200-230",
+    "note": "卷四区间，跨卷、伏笔密度高、结构要求更严"
+   },
+   "eval": {
+    "id": "T_YHX_271_300",
+    "source": "医汉行 ch271-300",
+    "note": "卷五起点区间，全盲留出；演化期不得读取"
+   },
+   "primary_metric": "判据锚标尺分（人类喜好层）+ 番茄签约标准合规通过率",
+   "isolation": "同书不同卷 → 卷间设定泄漏风险，须由集合校验器验证章号区间不交叠"
+  },
+  {
+   "family_id": "F2_短篇冷启",
+   "target_class": "Target Artifact（正文产出）",
+   "domain": "AI Systems / 冷启动",
+   "base": {
+    "id": "S1_COLD_ZS",
+    "source": "《这座城我家祖上买过》开篇 10 章",
+    "note": "已有设定的新书冷启"
+   },
+   "near": {
+    "id": "S2_COLD_NEW",
+    "source": "全新题材冷启（无既有设定）",
+    "note": "保持「中文长篇冷启」范式，改变题材与世界观"
+   },
+   "eval": {
+    "id": "T_COLD_UNKNOWN",
+    "source": "第三部作品的冷启任务（未开写）",
+    "note": "全盲留出"
+   },
+   "primary_metric": "前 5-10 章守卫通过率 + 番茄官方签约标准合规通过率",
+   "isolation": "跨作品 → 无文本重叠风险，可作最强泛化证据"
+  },
+  {
+   "family_id": "F3_评审一致性",
+   "target_class": "Target Evaluator（评分器）",
+   "domain": "AI Systems / 评审",
+   "base": {
+    "id": "S1_JUDGE_EXIST",
+    "source": "已有候选稿评审留痕",
+    "note": "workspace/医汉行/_cand_worker_ch01_28.json 等"
+   },
+   "near": {
+    "id": "S2_JUDGE_NEW",
+    "source": "新一批候选稿（写作时生成）",
+    "note": "同评审协议、不同内容"
+   },
+   "eval": {
+    "id": "T_JUDGE_HOLD",
+    "source": "评审器改版后冻结的对照批次",
+    "note": "用于检验评审器改动是否真提升判别力"
+   },
+   "primary_metric": "评审与真我判语一致率 + 位置偏差消除率 + ABSTAIN 率",
+   "isolation": "同一评审协议不同内容 → 协议同源，内容须零重叠"
+  },
+  {
+   "family_id": "F4_裁决质量",
+   "target_class": "Target Decider（决策器）",
+   "domain": "AI Systems / 裁决",
+   "base": {
+    "id": "S1_DECIDE_HIST",
+    "source": "settlement.jsonl 已有 87 条留痕",
+    "note": "含 11 条已回填"
+   },
+   "near": {
+    "id": "S2_DECIDE_NEW",
+    "source": "新一批绿区可观测任务",
+    "note": "同分区语义、不同任务内容"
+   },
+   "eval": {
+    "id": "T_DECIDE_HOLD",
+    "source": "裁决器改版后冻结的对照批次",
+    "note": "全盲留出"
+   },
+   "primary_metric": "预测-实际一致率（需 settle 回填）+ UNDECIDED 使用率 + 判准方差",
+   "isolation": "同一决策协议不同任务 → 内容零重叠；标签来源须为真实观测"
+  }
+ ],
+ "budget_parity": {
+  "policy": "四快照（R0 / R1 / R2⁽⁰⁾ / R2⁽¹⁾）必须完全相同",
+  "research_budget_B": "按任务族固定，单元=单次写作或单次评审",
+  "evolution_budget_Bevo": "固定演化预算，单元=单次外循环迭代",
+  "hardware": "同机同机（禁止跨机比较）",
+  "tools": "同一套工具集与同一版本",
+  "network_data_permission": "演化场网络权限与留出集完全隔离",
+  "random_seed": "固定并记录；高方差轨道需 N 次重复并报告样本量与离散度"
+ },
+ "principles": [
+  "Teval ∩ (D1 ∪ D2) = ∅（RSI-Compass §2.3）",
+  "Base→Near 必须同族、耦合、难度或机制不同（§2.2）",
+  "四快照预算平价（§2.4）",
+  "失败/部分/未审计运行不从分母剔除（§2.4）",
+  "跨族聚合必须用事前锁定的归一化锚点（§2.4）"
+ ],
+ "status": "built_and_verified"
+}
